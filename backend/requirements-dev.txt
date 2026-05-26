@@ -1,0 +1,9 @@
+# Development & test-only dependencies.
+# Kept separate from requirements.txt so the production Docker image stays slim
+# and pip's resolver doesn't mix dev pins (e.g. pytest plugins that demand
+# different httpx majors) with runtime pins.
+
+-r requirements.txt
+
+pytest>=8.0,<9.0
+pytest-asyncio>=1.0,<2.0

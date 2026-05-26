@@ -1,0 +1,14 @@
+# Development image — installs dependencies, source is bind-mounted at runtime.
+# Rebuilt only when package.json changes.
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies first so Docker caches this layer independently.
+COPY package.json package-lock.json* ./
+RUN npm install --no-audit --no-fund
+
+# Source is mounted at runtime via docker-compose.dev.yml volumes.
+# No build step here.
+
+EXPOSE 3000

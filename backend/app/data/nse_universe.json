@@ -1,0 +1,24 @@
+{
+  "description": "Curated NSE symbols supported by the analyzer. Symbols are stored without the .NS yfinance suffix; the market data service appends it. Last verified manually for Nifty 50 + selected ETFs.",
+  "indices": {
+    "NIFTY50": "^NSEI",
+    "NIFTYBANK": "^NSEBANK",
+    "NIFTYMIDCAP": "^NSMIDCP"
+  },
+  "nifty50": [
+    "ADANIENT", "ADANIPORTS", "APOLLOHOSP", "ASIANPAINT", "AXISBANK",
+    "BAJAJ-AUTO", "BAJFINANCE", "BAJAJFINSV", "BEL", "BHARTIARTL",
+    "BPCL", "BRITANNIA", "CIPLA", "COALINDIA", "DRREDDY",
+    "EICHERMOT", "GRASIM", "HCLTECH", "HDFCBANK", "HDFCLIFE",
+    "HEROMOTOCO", "HINDALCO", "HINDUNILVR", "ICICIBANK", "INDUSINDBK",
+    "INFY", "ITC", "JSWSTEEL", "KOTAKBANK", "LT",
+    "M&M", "MARUTI", "NESTLEIND", "NTPC", "ONGC",
+    "POWERGRID", "RELIANCE", "SBILIFE", "SBIN", "SHRIRAMFIN",
+    "SUNPHARMA", "TATACONSUM", "TATAMOTORS", "TATASTEEL", "TCS",
+    "TECHM", "TITAN", "TRENT", "ULTRACEMCO", "WIPRO"
+  ],
+  "etfs": [
+    "GOLDBEES", "NIFTYBEES", "BANKBEES", "ITBEES", "LIQUIDBEES",
+    "JUNIORBEES", "SILVERBEES", "CPSEETF"
+  ]
+}

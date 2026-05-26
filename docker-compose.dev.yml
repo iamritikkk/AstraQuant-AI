@@ -1,0 +1,78 @@
+# Development compose file — works STANDALONE (no need to layer with docker-compose.yml).
+#
+#   docker compose -f docker-compose.dev.yml up --build
+#
+# What this provides:
+#   - Backend: source bind-mounted, uvicorn --reload (Python hot-reload on every .py save)
+#   - Frontend: source bind-mounted, next dev (HMR / fast refresh on every .tsx/.ts/.css save)
+#   - Ports exposed to host (same as production: 8000 backend, 3000 frontend)
+#   - node_modules and .next live inside the container — no host install needed
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: astraquant-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the full app source so --reload can pick up any .py change.
+      - ./backend/app:/app/app
+      # Persist the parquet price cache across restarts.
+      - backend_cache:/app/app/cache
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+      - --reload
+      - --reload-dir
+      - /app/app
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - astraquant-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: astraquant-frontend
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+      # Required on macOS/Windows: Docker's Linux container can miss inotify
+      # events from the host FS without polling.
+      - WATCHPACK_POLLING=true
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount source so edits are visible without rebuilding.
+      - ./frontend:/app
+      # Keep node_modules and .next inside the container.
+      - /app/node_modules
+      - /app/.next
+    command: npm run dev
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - astraquant-net
+
+networks:
+  astraquant-net:
+    driver: bridge
+
+volumes:
+  backend_cache:
